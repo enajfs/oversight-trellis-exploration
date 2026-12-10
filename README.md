@@ -3,7 +3,6 @@
 An alternative build of the Danish OverSight Management landing page, made with the Trellis website workflow so it can be compared with the production site.
 
 - **Preview:** https://enajfs.github.io/oversight-trellis-exploration/
-- **Comparison report:** https://enajfs.github.io/oversight-trellis-exploration/report/
 - **Production (unchanged):** https://enajfs.github.io/oversight-management/ (repo `enajfs/oversight-management`)
 
 This project shares no files, hosting or deploy settings with production.
@@ -25,6 +24,10 @@ This project shares no files, hosting or deploy settings with production.
 - **Colours, fonts, spacing:** the tokens at the top of `styles.css` (`:root`).
 - **Booking and product links:** `LINKS` at the top of `script.js`.
 - **Add, remove or move a section:** move its `<section>` block. Its styles live under the matching `/* section */` comment in `styles.css`.
+
+## Logo
+
+The header, footer, app panel and share image use the **Pass 4 wordmark** from the wordmark exploration (`img/oversight-logo-wordmark-p4.svg`): the official symbol, unchanged, with the new "OverSight" lettering, "Over" in cream and "Sight" in teal on navy. Production still uses the current official logo.
 
 ## Deviations from Trellis defaults (and why)
 

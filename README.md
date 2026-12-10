@@ -29,8 +29,15 @@ This project shares no files, hosting or deploy settings with production.
 
 The header, footer, app panel and share image use the **Pass 4 wordmark** from the wordmark exploration (`img/oversight-logo-wordmark-p4.svg`): the official symbol, unchanged, with the new "OverSight" lettering, "Over" in cream and "Sight" in teal on navy. Production still uses the current official logo.
 
+## 3D motion
+
+- **Hero:** a 3D orbit drawn in SVG by `script.js` (`hero3D`). The six owners circle a tilted plane once a minute, and the leader floats above with lines down to each owner. On desktop the view tilts slightly with the mouse. It pauses off screen, and stays still with reduced motion. The flat SVG in the HTML is the fallback when JavaScript doesn't run.
+- **Figures** (`.r3d`) stand up into place in 3D as they scroll in.
+- **Cards** (`.tilt`) tilt up to 5° under a desktop pointer.
+
 ## Deviations from Trellis defaults (and why)
 
 - **Inter is self-hosted** (`fonts/`) instead of loaded from Google Fonts, for EU/GDPR.
 - **Scroll reveals:** Trellis sites normally use a single "motion moment", the hero load. The production site's scroll reveals and the replaying diagram were kept, because the brief asks to preserve its interactions.
+- **Header:** transparent only at the very top, not across the whole hero, so text never scrolls behind the logo on phones.
 - **`noindex`:** set because this is a temporary exploration.

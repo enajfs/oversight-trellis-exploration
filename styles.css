@@ -83,6 +83,14 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.0
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
 .hero-art { margin: 0; }
 .hero-svg { width: 100%; max-width: 500px; margin-inline: auto; overflow: visible; }
+.orbit { display: block; width: 100%; max-width: 520px; margin-inline: auto; overflow: visible; }
+/* depth behind the hero: a soft teal glow and a faint dot grid that fades out */
+.hero::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(600px 420px at 72% 55%, rgba(14, 148, 136, .18), transparent 70%),
+              radial-gradient(circle at 1px 1px, rgba(140, 233, 220, .09) 1px, transparent 0) 0 0 / 28px 28px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent);
+          mask-image: linear-gradient(to bottom, #000 40%, transparent); }
+.hero > * { position: relative; }
 .legend { display: flex; justify-content: center; gap: 22px; margin-top: 14px; font-size: .85rem; color: #93A1B5; }
 .legend span { display: inline-flex; align-items: center; gap: 8px; }
 .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
@@ -262,6 +270,16 @@ main > section:not(.hero) { padding: clamp(72px, 10vw, 128px) var(--gutter); }
 .js .reveal { opacity: 0; transform: translateY(18px); transition: none; }
 .js .reveal.from-above { transform: translateY(-18px); }
 .js .reveal.is-visible { opacity: 1; transform: none; transition: opacity .7s ease, transform .7s ease; }
+/* figures stand up into place in 3D instead of just sliding */
+.js .reveal.r3d { transform: perspective(1400px) rotateX(16deg) translateY(36px); transform-origin: 50% 100%; }
+.js .reveal.r3d.from-above { transform: perspective(1400px) rotateX(-16deg) translateY(-36px); transform-origin: 50% 0; }
+.js .reveal.r3d.is-visible { transform: none; transition: opacity .8s ease, transform 1s cubic-bezier(.2, .7, .2, 1); }
+/* gentle pointer tilt (set by script.js through the individual `rotate` property) */
+.tilt { transition: rotate .35s ease-out, box-shadow .35s ease-out; }
+.split, .pair { perspective: 1600px; }
+@media (pointer: fine) {
+  .dash.tilt:hover, .app.tilt:hover, .shift.tilt:hover { box-shadow: 0 30px 60px -30px rgba(16, 27, 48, .45); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -271,6 +289,7 @@ main > section:not(.hero) { padding: clamp(72px, 10vw, 128px) var(--gutter); }
   .is-flagged { border-color: var(--amber) !important; background: #FCF4E6 !important; }
   .is-flagged .area-ic i, .is-signal { background: var(--amber) !important; }
   .tier-flag { opacity: 1; transform: none; }
+  .tilt { rotate: none !important; }
 }
 
 /* tablet */

@@ -124,6 +124,7 @@ T = {
  "Book en uforpligtende samtale": "Book a no-obligation conversation",
  "Centraliseret kontrol. Decentraliseret ansvar.": "Centralised control. Decentralised responsibility.",
  "Kontakt": "Contact",
+ "Hent siden som PDF": "Download this page as PDF",
  "Oversight Management · oversightmanagement.dk · Udforskning bygget med": "Oversight Management · oversightmanagement.dk · Exploration built with the",
  "' arbejdsgang.": " workflow.",
  # attributes / meta
@@ -194,7 +195,9 @@ en = str(soup)
 # assets one level up, page-specific meta
 for a, b in [('href="styles.css"', 'href="../styles.css"'), ('src="script.js"', 'src="../script.js"'),
              ('href="fonts/', 'href="../fonts/'), ('src="img/', 'src="../img/'), ('href="img/', 'href="../img/'),
-             (f'content="{BASE}"', f'content="{BASE}en/"'), ('content="da_DK"', 'content="en_GB"')]:
+             (f'content="{BASE}"', f'content="{BASE}en/"'), ('content="da_DK"', 'content="en_GB"'),
+             ('href="pdf/oversight-management-da.pdf"', 'href="../pdf/oversight-management-en.pdf"'),
+             ('content="' + BASE + 'img/og.jpg"', 'content="' + BASE + 'img/og-en.jpg"')]:
     en = en.replace(a, b)
 en = add_switch(en, SWITCH_EN)
 en = re.sub(r'<link href="[^"]*" rel="canonical"/?>|<link rel="canonical"[^>]*>', f'<link rel="canonical" href="{BASE}en/">', en)

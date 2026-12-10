@@ -272,6 +272,8 @@ main > section:not(.hero) { padding: clamp(72px, 10vw, 128px) var(--gutter); }
 .footer { background: var(--navy); color: #93A1B5; padding: 56px var(--gutter) 36px; display: grid; grid-template-columns: 1fr auto; gap: 28px 40px; }
 .foot-brand img { height: 30px; width: auto; }
 .foot-brand p { margin-top: 14px; font-size: .95rem; }
+.foot-pdf a { color: var(--teal-light); font-weight: 600; font-size: .9rem; }
+.print-logo { display: none; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: start; }
 .foot-links a { text-decoration: none; color: #C2CDDB; font-size: .95rem; }
 .foot-links a:hover { color: #fff; }
@@ -354,4 +356,58 @@ main > section:not(.hero) { padding: clamp(72px, 10vw, 128px) var(--gutter); }
   .footer { grid-template-columns: 1fr; padding-bottom: 96px; }
   .mobile-cta { display: block; position: fixed; z-index: 30; left: 16px; right: 16px; bottom: 14px; text-align: center; padding: 16px; background: var(--teal); color: #0A1220; font-weight: 600; text-decoration: none; border-radius: 2px; box-shadow: 0 8px 24px rgba(0, 0, 0, .25); transform: translateY(140%); transition: transform .3s ease; }
   .mobile-cta.is-shown { transform: none; }
+}
+/* ---------- print / PDF ----------
+   Light pages (navy text on white) so printing doesn't flood the paper with navy;
+   the flat hero illustration replaces the 3D orbit; all content visible; figures never split. */
+@media print {
+  @page { size: A4; margin: 14mm 14mm 16mm; }
+  html { scroll-behavior: auto; }
+  body { font-size: 11pt; line-height: 1.5; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .sample-note, .nav, .skip, .mobile-cta, .hero-actions, .contact .btn, .product .btn, .foot-links { display: none !important; }
+  .js .reveal, .js .reveal.r3d { opacity: 1 !important; transform: none !important; }
+  .tilt { rotate: none !important; }
+  .orbit { display: none !important; }
+  .hero .hero-svg { display: block !important; max-width: 320px; }
+  .hero::before { display: none; }
+
+  main > section:not(.hero), .hero, .motto, .footer { padding: 0 !important; margin: 0 0 10mm; }
+  main > section:not(.hero):not(.problem) { break-before: page; }
+  .legend { gap: 5mm; }
+  .legend span { white-space: nowrap; }
+  .hero { margin-top: 0; min-height: 0; grid-template-columns: 1.2fr 1fr; gap: 8mm; background: #fff; color: var(--ink); }
+  .hero h1 { color: var(--navy); font-size: 30pt; }
+  .hero h1 span { color: var(--teal-ink); }
+  .hero-lead { color: var(--ink-soft); font-size: 12pt; margin-bottom: 0; }
+  .kicker-light { color: var(--teal-ink); }
+  .legend { color: var(--ink-soft); }
+  .motto { background: var(--teal-mist); padding: 5mm 6mm !important; border-radius: 3mm; }
+  .problem, .philosophy, .principles, .practice, .value, .contact { background: #fff; }
+  .section-title { font-size: 22pt; }
+  .quote { font-size: 14pt; }
+  .split, .pair { grid-template-columns: 1fr 1fr !important; gap: 8mm; }
+  .pair { grid-template-columns: 1fr auto 1fr !important; }
+  .pair-arrow { transform: none !important; }
+  .principle-list { grid-template-columns: 1fr 1fr !important; }
+  .principle, .pair-card, .dash, .shift, .app, .structure, figure, .checks, .quote { break-inside: avoid; }
+  .layers { transform: none !important; }
+  .layers > * { transform: none !important; box-shadow: none !important; }
+  .tier-links { display: grid !important; }
+  .tier-flag { opacity: 1; transform: none; }
+  .shift-bar span { width: var(--w) !important; }
+  .dash { box-shadow: none; }
+
+  .product { background: #fff; color: var(--ink-soft); }
+  .product .section-title, .product .quote { color: var(--navy); }
+  .product .quote { border-left-color: var(--teal); }
+  .product .section-body { color: var(--ink-soft); }
+  .contact > div { text-align: left; margin: 0; }
+  .contact p { margin-left: 0; }
+  .footer { background: #fff; color: var(--ink-soft); border-top: 1px solid var(--line); padding-top: 5mm !important; display: block; }
+  .foot-brand img { display: none; }
+  .foot-brand img.print-logo { display: block; }
+  .foot-pdf { display: none; }
+  .foot-credit { border-top: 0; padding-top: 2mm; }
+  a { text-decoration: none; }
 }

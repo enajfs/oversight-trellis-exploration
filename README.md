@@ -3,6 +3,7 @@
 An alternative build of the Danish OverSight Management landing page, made with the Trellis website workflow so it can be compared with the production site.
 
 - **Preview:** https://enajfs.github.io/oversight-trellis-exploration/
+- **Comparison report:** https://enajfs.github.io/oversight-trellis-exploration/report/
 - **Production (unchanged):** https://enajfs.github.io/oversight-management/ (repo `enajfs/oversight-management`)
 
 This project shares no files, hosting or deploy settings with production.

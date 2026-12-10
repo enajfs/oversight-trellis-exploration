@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OverSight × Trellis: comparison report</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<style>
+/* VOICE: plain, honest project review for Lars
+   IDEA: an engineering review memo with side-by-side evidence
+   PICTURE: paired screenshots, Trellis left, production right
+   COLOUR and TYPE: OverSight navy and teal, Inter
+   LAYOUT: summary, how Trellis was used, evidence, scorecard, findings, recommendation */
+@font-face { font-family: 'Inter'; src: url('../fonts/inter.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+:root { --navy: #101B30; --teal: #0E9488; --teal-ink: #0B7268; --light: #8CE9DC; --ink: #101B30; --soft: #4A566B; --line: #E0E5E3; --bg: #FAFAF8; --mist: #EEF5F2; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 20px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 'Inter', system-ui, sans-serif; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { line-height: 1.12; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+p { margin: 0 0 .9em; } p:last-child { margin-bottom: 0; }
+a { color: var(--teal-ink); }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 max(5vw, 18px); }
+header.top { background: var(--navy); color: #C9D2DE; padding: 54px 0 46px; }
+header.top h1 { color: #fff; font-size: clamp(30px, 4.4vw, 46px); font-weight: 800; }
+header.top p { max-width: 66ch; margin-top: 14px; font-size: 17px; }
+.links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.links a { display: inline-block; padding: 12px 18px; border-radius: 4px; font-weight: 600; text-decoration: none; font-size: 15px; }
+.links .primary { background: var(--teal); color: #0A1220; }
+.links .secondary { border: 1.5px solid rgba(255,255,255,.4); color: #fff; }
+section { padding: 52px 0; border-bottom: 1px solid var(--line); }
+.label { font-size: 13px; font-weight: 700; color: var(--teal-ink); margin-bottom: 8px; }
+h2 { font-size: clamp(26px, 3vw, 34px); font-weight: 800; margin-bottom: 14px; }
+h3 { font-size: 18px; font-weight: 700; margin: 22px 0 8px; }
+.prose { max-width: 72ch; color: var(--soft); }
+.prose strong { color: var(--ink); }
+.verdict { background: #fff; border: 2px solid var(--teal); border-radius: 14px; padding: 22px 24px; margin-top: 22px; max-width: 80ch; }
+.verdict p { color: var(--ink); }
+table { width: 100%; border-collapse: collapse; font-size: 15px; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 13px; color: var(--soft); background: var(--mist); }
+td.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.win { font-weight: 700; color: var(--teal-ink); }
+.scroll { overflow-x: auto; }
+.pairs { display: grid; gap: 26px; margin-top: 22px; }
+.pair h3 { margin: 0 0 10px; }
+.shots { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 12px; }
+.shots figure { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.shots img { display: block; width: 100%; height: auto; }
+.shots figcaption { font-size: 13px; font-weight: 600; padding: 8px 12px; border-top: 1px solid var(--line); }
+.shots .t figcaption { color: var(--teal-ink); }
+.shots.mobile { grid-template-columns: repeat(4, minmax(0,1fr)); }
+.pair p.note { font-size: 14px; color: var(--soft); margin-top: 8px; }
+.cols { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 28px; }
+ul { padding-left: 1.2em; margin: 0; } li { margin-bottom: 7px; }
+.steps { counter-reset: s; list-style: none; padding: 0; }
+.steps li { counter-increment: s; padding-left: 38px; position: relative; margin-bottom: 12px; color: var(--soft); }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--mist); color: var(--teal-ink); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+.steps strong { color: var(--ink); }
+footer { padding: 28px 0 48px; font-size: 13px; color: var(--soft); }
+@media (max-width: 760px) { .shots, .cols { grid-template-columns: 1fr; } .shots.mobile { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>OverSight Management, rebuilt with Trellis</h1>
+    <p>An alternative build of the Danish landing page, made through Trellis's own website process, hosted on its own URL. The production site, its hosting and its files were not touched.</p>
+    <div class="links">
+      <a class="primary" href="../">Open the Trellis version</a>
+      <a class="secondary" href="https://enajfs.github.io/oversight-management/">Open the current site</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <p class="label">Summary</p>
+      <h2>Same page, same quality: Trellis is a good process, not a technical upgrade</h2>
+      <div class="prose">
+        <p>The Trellis version reproduces every section, every sentence, every illustration and every interaction of the current site. In measured terms the two are practically equal: both score 99 to 100 on Lighthouse performance, accessibility and best practices, and neither overflows on any screen size. The Trellis version is about 27% lighter because it uses one typeface instead of two.</p>
+        <p>The most important finding is about Trellis itself. <strong>Trellis has no build tool, script, template or component library.</strong> It is a documented delivery process (the Operations Manual's BUILD SOP and QA checklist) plus coding conventions seen in earlier Trellis sites. Building with Trellis therefore means following that process and those conventions, which is what this rebuild did.</p>
+      </div>
+      <div class="verdict">
+        <p><strong>Recommendation:</strong> keep the current implementation as the live site. Adopt Trellis's process (QA checklist, second-person review, handoff notes) for future changes. If Trellis wants a reusable technical system, this rebuild is a good starting template, because the conventions were tightened while building it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="label">What "using Trellis" meant</p>
+      <h2>The Trellis workflow, step by step</h2>
+      <ol class="steps">
+        <li><strong>Inspect.</strong> Read the Trellis Operations Manual (BUILD SOP, naming conventions and QA checklist) and the Business Blueprint, plus the code of two earlier Trellis client sites, used only as code references.</li>
+        <li><strong>Plan.</strong> The sitemap is the current page's sections, in the same order. The tech choice is custom static, the Trellis default for landing pages.</li>
+        <li><strong>Design.</strong> Each section is mapped to the Trellis section pattern. The OverSight brand is applied: navy #101B30, teal #0E9488, light teal #8CE9DC, Inter, and the official logo.</li>
+        <li><strong>Build.</strong> The site uses the Trellis file layout (index.html, styles.css, script.js and img/) and its conventions: colour and spacing tokens, a shared section-title pattern, button variants, tablet and phone breakpoints, a header that sits over the hero and turns solid on scroll, and a floating mobile button.</li>
+        <li><strong>Content.</strong> All copy and illustrations come directly from the current page, with nothing rewritten.</li>
+        <li><strong>QA.</strong> The Trellis QA checklist was run on desktop, laptop, tablet and mobile, plus Lighthouse audits. It found two issues, both fixed (see "Findings").</li>
+        <li><strong>Launch.</strong> The site is hosted on its own GitHub Pages project and URL. Production's repository, hosting and domain are untouched.</li>
+        <li><strong>Handoff.</strong> A README in the project explains how to edit content, colours, links and sections.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="label">Evidence</p>
+      <h2>Side by side</h2>
+      <p class="prose">Trellis version on the left, current site on the right. Desktop at 1440 px wide.</p>
+      <div class="pairs">
+        <div class="pair"><h3>Hero</h3><div class="shots"><figure class="t"><img src="shots/d-hero-trellis.webp" alt="Trellis version hero" loading="lazy"><figcaption>Trellis</figcaption></figure><figure><img src="shots/d-hero-prod.webp" alt="Current site hero" loading="lazy"><figcaption>Current</figcaption></figure></div>
+          <p class="note">Trellis uses a full-height hero with a larger headline and a header that sits over it, and Inter headings in light teal. The current site uses Manrope headings and a softer teal accent.</p></div>
+        <div class="pair"><h3>Philosophy</h3><div class="shots"><figure class="t"><img src="shots/d-philosophy-trellis.webp" alt="Trellis version philosophy section" loading="lazy"><figcaption>Trellis</figcaption></figure><figure><img src="shots/d-philosophy-prod.webp" alt="Current site philosophy section" loading="lazy"><figcaption>Current</figcaption></figure></div></div>
+        <div class="pair"><h3>Principles</h3><div class="shots"><figure class="t"><img src="shots/d-principles-trellis.webp" alt="Trellis version principles section" loading="lazy"><figcaption>Trellis</figcaption></figure><figure><img src="shots/d-principles-prod.webp" alt="Current site principles section" loading="lazy"><figcaption>Current</figcaption></figure></div></div>
+        <div class="pair"><h3>In practice</h3><div class="shots"><figure class="t"><img src="shots/d-practice-trellis.webp" alt="Trellis version practice section" loading="lazy"><figcaption>Trellis</figcaption></figure><figure><img src="shots/d-practice-prod.webp" alt="Current site practice section" loading="lazy"><figcaption>Current</figcaption></figure></div></div>
+        <div class="pair"><h3>Product</h3><div class="shots"><figure class="t"><img src="shots/d-product-trellis.webp" alt="Trellis version product section" loading="lazy"><figcaption>Trellis</figcaption></figure><figure><img src="shots/d-product-prod.webp" alt="Current site product section" loading="lazy"><figcaption>Current</figcaption></figure></div></div>
+        <div class="pair"><h3>Mobile: first screen and menu</h3><div class="shots mobile">
+          <figure class="t"><img src="shots/m-first-trellis.webp" alt="Trellis version on a phone" loading="lazy"><figcaption>Trellis</figcaption></figure>
+          <figure><img src="shots/m-first-prod.webp" alt="Current site on a phone" loading="lazy"><figcaption>Current</figcaption></figure>
+          <figure class="t"><img src="shots/m-menu-trellis.webp" alt="Trellis version mobile menu" loading="lazy"><figcaption>Trellis menu</figcaption></figure>
+          <figure><img src="shots/m-menu-prod.webp" alt="Current site mobile menu" loading="lazy"><figcaption>Current menu</figcaption></figure></div>
+          <p class="note">Very close. Trellis adds a small note bar above the header. Its floating mobile button is inset with a shadow, while the current site's is a full-width bar.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="label">Scorecard</p>
+      <h2>Comparison</h2>
+      <div class="scroll">
+      <table>
+        <tr><th>Area</th><th>Trellis version</th><th>Current site</th><th>Edge</th></tr>
+        <tr><td>Visual hierarchy</td><td>A bolder hero (full height, bigger headline). Consistent section titles.</td><td>A calmer hero. The two typefaces give the headings more character.</td><td>Even</td></tr>
+        <tr><td>Typography</td><td>Inter only, as the brand brief says. Uniform but plainer.</td><td>Manrope headings with Inter body text. More distinctive.</td><td class="win">Current</td></tr>
+        <tr><td>Spacing</td><td>One fluid formula for every section.</td><td>A container with fixed padding. Also consistent.</td><td>Even</td></tr>
+        <tr><td>Polish</td><td>Two Trellis defaults had to be fixed: button contrast and the mobile menu.</td><td>Already polished over several review rounds.</td><td class="win">Current</td></tr>
+        <tr><td>Navigation</td><td>The header sits over the hero, with an active link and a menu that hangs from the header.</td><td>The same behaviour: transparent at the top, solid on scroll, with an active link and a dropdown menu.</td><td>Even</td></tr>
+        <tr><td>Scrolling and transitions</td><td>Same reveals and replaying diagram, plus a one-time hero load animation.</td><td>Same reveals and replaying diagram.</td><td>Even</td></tr>
+        <tr><td>Mobile</td><td>Comparable. The note bar costs a little height.</td><td>The layout Lars already likes.</td><td class="win">Current</td></tr>
+        <tr><td>Updating content</td><td>Edit HTML directly. Same effort.</td><td>Edit HTML directly. Same effort.</td><td>Even</td></tr>
+        <tr><td>Adding or moving sections</td><td>Move one section block plus its CSS block.</td><td>Same.</td><td>Even</td></tr>
+        <tr><td>Reusable components</td><td>None exist in Trellis to reuse. This build could become the first set.</td><td>Not built for reuse either.</td><td>Even</td></tr>
+      </table>
+      </div>
+      <h3>Measured</h3>
+      <div class="scroll">
+      <table>
+        <tr><th>Measure</th><th>Trellis version</th><th>Current site</th></tr>
+        <tr><td>Lighthouse mobile: performance / accessibility / best practices</td><td class="n">100 / 100 / 100</td><td class="n">99 / 100 / 100</td></tr>
+        <tr><td>Lighthouse desktop: performance / accessibility / best practices</td><td class="n">100 / 100 / 100</td><td class="n">100 / 100 / 100</td></tr>
+        <tr><td>Lighthouse SEO (both deliberately set to noindex)</td><td class="n">63</td><td class="n">63</td></tr>
+        <tr><td>Largest content shown, simulated mobile</td><td class="n">1.7 s</td><td class="n">2.0 s</td></tr>
+        <tr><td>Layout shift</td><td class="n">0</td><td class="n">0</td></tr>
+        <tr><td>Page weight (HTML, CSS, JS, fonts, logo)</td><td class="n">124 KB</td><td class="n">170 KB</td></tr>
+        <tr><td>Code size, in lines (HTML / CSS / JS)</td><td class="n">355 / 316 / 100</td><td class="n">463 / 412 / 130</td></tr>
+        <tr><td>Horizontal overflow at 1440, 1280, 820 and 390 px</td><td class="n">None</td><td class="n">None</td></tr>
+        <tr><td>Console errors and broken assets</td><td class="n">None</td><td class="n">None</td></tr>
+      </table>
+      </div>
+      <p class="prose" style="margin-top:10px;font-size:14px">The SEO score is low for both only because a temporary page should stay out of Google. Titles, descriptions, headings and share images are in place on both. The weight difference comes almost entirely from loading one font instead of two.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="label">Findings</p>
+      <h2>What works, what doesn't, and what had to be fixed</h2>
+      <div class="cols">
+        <div>
+          <h3>Works better with Trellis</h3>
+          <ul>
+            <li><strong>A clear, repeatable process.</strong> Plan, design, build, content, QA, launch and handoff, with a written QA checklist and a second-person review.</li>
+            <li><strong>Smaller, simpler code</strong> (about 23% fewer lines), with comments per section and a handoff README.</li>
+            <li><strong>Lighter page</strong>, thanks to a single typeface.</li>
+            <li><strong>A full-height hero</strong> with a header over it, which gives a stronger first impression on large screens.</li>
+          </ul>
+          <h3>Doesn't work as well</h3>
+          <ul>
+            <li><strong>No tooling.</strong> There is nothing to initialise, generate or reuse. "Building with Trellis" is manual work guided by documents.</li>
+            <li><strong>Inconsistent conventions.</strong> The two Trellis sites inspected follow different coding styles, so there isn't one Trellis standard.</li>
+            <li><strong>The documented hosting</strong> (Vercel or Netlify) doesn't match what is actually used (GitHub and Cloudflare Pages).</li>
+            <li><strong>Inter-only headings</strong> make the page plainer than the current Manrope headings.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Problems found and fixed during the build</h3>
+          <ul>
+            <li><strong>Button contrast.</strong> The Trellis button style puts white text on the button colour. On the OverSight teal that gives 3.7:1, which fails WCAG AA. Fixed with dark text (5.0:1), as the current site already does.</li>
+            <li><strong>Mobile menu overlap.</strong> The Trellis menu is placed with a fixed 96 px offset from the top of the screen. When the note bar above the header wraps onto two lines (as the Danish text does on phones), the first menu item covers the logo. Fixed by hanging the menu from the header itself. The earlier Trellis site doesn't show the problem only because its note is shorter.</li>
+            <li><strong>Google Fonts.</strong> Trellis loads fonts from Google by default, which is a GDPR risk for a Danish audience. Inter is self-hosted instead.</li>
+            <li><strong>Motion rule.</strong> Trellis keeps to a single "motion moment" (the hero load). The current site's scroll reveals and replaying diagram were kept because the brief asks to preserve them.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="label">Recommendation</p>
+      <h2>Is Trellis suitable for OverSight?</h2>
+      <div class="prose">
+        <p><strong>As a process: yes.</strong> The QA checklist, review step and handoff notes caught two real issues in this build, and they would make future OverSight changes safer.</p>
+        <p><strong>As a technical platform: it doesn't change anything yet.</strong> Because Trellis has no tooling or components, it produces the same kind of hand-built static site OverSight already has. The current site is slightly more polished in typography and mobile detail, and it already reflects several rounds of feedback. Switching to the Trellis version would cost a review cycle and gain little.</p>
+        <p><strong>Suggested next step:</strong> keep the current site live and use the Trellis process for the coming content changes. Separately, Trellis could turn this rebuild's conventions into a starter template, with the bugs above fixed. That would give the next projects a real technical head start.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">Prepared for Lars by Trellis. Lighthouse 12, run locally with simulated mobile and desktop throttling. Screenshots with motion reduced so all content is visible.</div></footer>
+</body>
+</html>

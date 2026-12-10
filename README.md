@@ -29,15 +29,24 @@ This project shares no files, hosting or deploy settings with production.
 
 The header, footer, app panel and share image use the **Pass 4 wordmark** from the wordmark exploration (`img/oversight-logo-wordmark-p4.svg`): the official symbol, unchanged, with the new "OverSight" lettering, "Over" in cream and "Sight" in teal on navy. Production still uses the current official logo.
 
+## Languages
+
+- Danish: `index.html` (the main page). English: `en/index.html`, which shares `styles.css`, `script.js`, `img/` and `fonts/`.
+- The DA/EN switch sits in the header, and in the menu on smaller screens. Both pages carry `hreflang` links.
+- **To change text:** edit the Danish page, add any new or changed sentence to the translation table in `tools/make_en.py`, then run `python3 tools/make_en.py`. It rebuilds the English page and lists any sentence that has no translation yet. Small fixes can also be made directly in `en/index.html`, but they are overwritten the next time the script runs.
+
 ## 3D motion
 
 - **Hero:** a 3D orbit drawn in SVG by `script.js` (`hero3D`). The six owners circle a tilted plane once a minute, and the leader floats above with lines down to each owner. On desktop the view tilts slightly with the mouse. It pauses off screen, and stays still with reduced motion. The flat SVG in the HTML is the fallback when JavaScript doesn't run.
 - **Figures** (`.r3d`) stand up into place in 3D as they scroll in.
 - **Cards** (`.tilt`) tilt up to 5° under a desktop pointer.
+- **Philosophy model:** three stacked layers in depth (`.layers`) that shift against each other under the pointer.
+- **Dashboard numbers** count up each time the dashboard comes into view.
 
 ## Deviations from Trellis defaults (and why)
 
-- **Inter is self-hosted** (`fonts/`) instead of loaded from Google Fonts, for EU/GDPR.
+- **Fonts are self-hosted** (`fonts/`: Manrope for headings, Inter for text) instead of loaded from Google Fonts, for EU/GDPR.
 - **Scroll reveals:** Trellis sites normally use a single "motion moment", the hero load. The production site's scroll reveals and the replaying diagram were kept, because the brief asks to preserve its interactions.
+- **Navigation** collapses into the menu below 1100 px, because the full nav doesn't fit on tablets.
 - **Header:** transparent only at the very top, not across the whole hero, so text never scrolls behind the logo on phones.
 - **`noindex`:** set because this is a temporary exploration.

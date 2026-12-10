@@ -11,6 +11,7 @@ document.documentElement.classList.add('js');
 const year = document.querySelector('[data-year]');
 if (year) year.textContent = new Date().getFullYear();
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const EN = document.documentElement.lang === 'en';
 
 // Mobile menu
 const toggle = document.getElementById('navToggle');
@@ -18,7 +19,7 @@ const navLinks = document.getElementById('navLinks');
 const nav = document.getElementById('nav');
 function setMenu(open) {
   toggle.setAttribute('aria-expanded', String(open));
-  toggle.querySelector('.sr').textContent = open ? 'Luk menu' : 'Menu';
+  toggle.querySelector('.sr').textContent = open ? (EN ? 'Close menu' : 'Luk menu') : 'Menu';
   navLinks.classList.toggle('open', open);
   nav.classList.toggle('menu-open', open);
 }
@@ -36,7 +37,7 @@ updateNav();
 window.addEventListener('scroll', updateNav, { passive: true });
 
 // Highlight the section you are in
-const links = [...navLinks.querySelectorAll('a:not(.nav-cta)')];
+const links = [...navLinks.querySelectorAll(':scope > a[href^="#"]:not(.nav-cta)')];
 const navIO = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) links.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + entry.target.id));
@@ -230,4 +231,41 @@ if (!reduceMotion && window.matchMedia('(pointer: fine)').matches) {
     });
     card.addEventListener('pointerleave', () => { card.style.rotate = ''; });
   });
+}
+
+// ---------- Philosophy model: layers shift against each other under the pointer ----------
+const layers = document.querySelector('.layers');
+if (layers && !reduceMotion && window.matchMedia('(pointer: fine)').matches) {
+  const box = layers.parentElement;
+  box.addEventListener('pointermove', e => {
+    const r = box.getBoundingClientRect();
+    const nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
+    layers.style.setProperty('--ly', `${(-14 + nx * 18).toFixed(1)}deg`);
+    layers.style.setProperty('--lx', `${(14 - ny * 12).toFixed(1)}deg`);
+  });
+  box.addEventListener('pointerleave', () => { layers.style.removeProperty('--ly'); layers.style.removeProperty('--lx'); });
+}
+
+// ---------- Dashboard numbers count up each time the dashboard comes into view ----------
+const counters = [...document.querySelectorAll('.dash-stats dd')].map(dd => ({ dd, to: parseInt(dd.textContent, 10) }));
+const dash = document.querySelector('.dash');
+if (dash && counters.length && !reduceMotion) {
+  let running = 0;
+  const run = () => {
+    const id = ++running, t0 = performance.now(), dur = 1100;
+    const step = now => {
+      if (id !== running) return;
+      const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      counters.forEach(c => { c.dd.textContent = String(Math.round(c.to * e)); });
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const countIO = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.3) { if (!dash.dataset.counted) { dash.dataset.counted = '1'; run(); } }
+      else if (!entry.isIntersecting) { delete dash.dataset.counted; running++; counters.forEach(c => { c.dd.textContent = String(c.to); }); }
+    });
+  }, { threshold: [0, 0.3] });
+  countIO.observe(dash);
 }
